@@ -11,6 +11,9 @@ ENTRY = (
 def main() -> None:
     assert 1 <= len(ENTRY) <= 160, len(ENTRY)
     assert "\n" not in ENTRY
+    # The joke must grow out of the week of neglect, in the plant's voice.
+    for needed in ("Day 7", "without water", "cactus", "empty pot"):
+        assert needed in ENTRY, needed
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
